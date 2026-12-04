@@ -228,7 +228,12 @@ const OrderCard = ({
       rzp.open();
     } catch (err) {
       console.error(err);
-      alert('Could not start payment.');
+      const message =
+        err.response?.data?.msg ||
+        err.response?.data?.message ||
+        err.message ||
+        'Unable to start payment. Please try again.';
+      alert(message);
     } finally {
       setIsPaying(false);
     }

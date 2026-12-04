@@ -37,7 +37,12 @@ const Register = () => {
         navigate('/dashboard');
       }
     } catch (err) {
-      alert('Error: ' + err.response?.data.msg);
+      const message =
+        err.response?.data?.msg ||
+        err.response?.data?.message ||
+        err.message ||
+        'Registration failed. Please try again.';
+      alert(`Error: ${message}`);
     } finally {
       setRegistering(false);
     }
